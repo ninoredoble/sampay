@@ -1,0 +1,22 @@
+{
+  "name": "sampay",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "backtest": "node --experimental-strip-types --no-warnings tools/backtest.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

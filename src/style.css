@@ -1,0 +1,86 @@
+:root { --navy: #17255a; --red: #e5412d; --sky: #7fcdf3; font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: var(--navy); background: var(--sky); -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
+body, p, h1, h2, h3, ul { margin: 0; padding: 0; }
+body { overflow-x: hidden; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+#app { position: relative; overflow: hidden; min-height: 100dvh; }
+#scene svg { display: block; }
+#scene text { font-family: 'Schibsted Grotesk', system-ui, sans-serif; }
+.logo, #big { font-family: Shrikhand, Georgia, serif; font-weight: 400; }
+
+header { position: absolute; top: 0; display: flex; align-items: center; }
+.logo { font-size: 46px; line-height: 1; }
+.link { background: none; border: 0; padding: 12px 0; min-height: 44px; font-weight: 700; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.link:hover { text-decoration-thickness: 4px; }
+
+#sheet { position: absolute; display: flex; flex-direction: column; align-items: flex-start; }
+#question { font-size: 29px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+#big { color: var(--red); line-height: 1; margin: 14px 0 18px -4px; min-height: 230px; }
+#big span { display: block; white-space: nowrap; width: max-content; }
+#lines { font-size: 20px; font-weight: 500; line-height: 1.35; min-height: 2.7em; }
+#lines span { display: block; }
+#fabrics { display: flex; gap: 8px; margin-top: 18px; }
+#fabrics button, .solid { min-height: 46px; padding: 0 16px; border: 2px solid var(--navy); background: #fff; font-weight: 700; font-size: 17px; }
+#fabrics button:hover { background: #dff3ff; }
+#fabrics button[aria-pressed='true'], .solid { background: var(--navy); color: #fff; }
+.solid:hover { background: #2a3c80; }
+
+#days { display: flex; gap: 14px; }
+.stacked #days { position: absolute; top: 43px; left: 0; }
+#days button[aria-pressed='true'] { text-decoration: none; background: var(--navy); color: #fff; padding-inline: 12px; }
+#hours button { position: absolute; background: none; border: 0; padding: 0; }
+#label { position: absolute; width: 208px; padding: 12px 14px; background: #fff; border: 2px solid var(--navy); font-size: 15px; font-weight: 500; line-height: 1.4; z-index: 2; pointer-events: none; }
+#label strong { display: block; font-size: 17px; font-weight: 800; }
+#label span { display: block; }
+footer .link { white-space: nowrap; }
+footer { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center; gap: 28px; color: #fff; font-size: 16px; }
+footer :focus-visible { outline-color: #fff; box-shadow: none; }
+
+.sway { transform: skewX(var(--lean)); }
+.rain, .drip, .breathe { will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .sway { animation: sway var(--t) ease-in-out var(--d) infinite alternate; }
+  .rain { animation: rain .9s linear infinite; }
+  .drip { animation: drip 1.5s ease-in var(--d) infinite; }
+  .breathe { animation: breathe 3.2s ease-in-out infinite alternate; }
+}
+@keyframes sway { from { transform: skewX(calc(var(--lean) - var(--swing))); } to { transform: skewX(calc(var(--lean) + var(--swing))); } }
+@keyframes rain { from { transform: translate(0, 0); } to { transform: translate(calc(-240px * var(--slope)), 240px); } }
+@keyframes drip { 0% { transform: translateY(-6px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+@keyframes breathe { to { transform: scaleY(1.04); } }
+
+.stacked .logo { font-size: 30px; }
+.stacked header { justify-content: space-between; }
+.stacked #town { font-size: 15.5px; text-align: right; }
+.stacked #when { font-size: 14.5px; }
+.stacked #question { font-size: 19px; }
+.stacked #big { margin: 6px 0 8px -3px; min-height: 146px; }
+.stacked #lines { font-size: 15.5px; }
+.stacked #fabrics { gap: 6px; margin-top: 12px; width: 100%; }
+.stacked #fabrics button { min-height: 44px; flex: 1 1 auto; padding: 0 4px; font-size: 15px; }
+.stacked #days { font-size: 15px; gap: 12px; }
+#retry { margin-top: 18px; }
+#when { position: absolute; font-size: 16px; }
+.stacked footer { font-size: 14.5px; gap: 10px; justify-content: space-between; }
+@media (max-width: 359px) { .stacked #fabrics button { padding: 0 6px; font-size: 14px; } .stacked #lines { font-size: 14px; } }
+
+dialog { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 0; border-top: 14px solid var(--red); padding: 22px clamp(18px, 5vw, 32px) 28px; background: #fff; color: var(--navy); font-size: 17px; line-height: 1.5; }
+dialog::backdrop { background: rgb(23 37 90 / .55); }
+dialog h2 { font-family: Shrikhand, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; padding-right: 48px; margin-bottom: 16px; }
+dialog h3 { font-size: 18px; margin-top: 20px; }
+dialog p + p { margin-top: 10px; }
+dialog a { color: inherit; font-weight: 700; }
+.small { font-size: 15px; margin-top: 20px; }
+.close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: none; font-size: 20px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; }
+th, td { text-align: left; padding: 9px 8px 9px 0; border-bottom: 2px solid #cfe9f7; vertical-align: top; }
+tbody th { font-weight: 500; } td { font-weight: 800; white-space: nowrap; }
+label { font-weight: 700; display: block; margin-bottom: 6px; }
+#search { width: 100%; height: 50px; border: 2px solid var(--navy); border-radius: 0; background: #fff; padding: 0 14px; font-size: 18px; -webkit-appearance: none; }
+#search-note { min-height: 1.5em; margin: 8px 0; font-size: 15px; }
+#results { list-style: none; margin-bottom: 18px; }
+#results button { width: 100%; min-height: 48px; text-align: left; background: none; border: 0; border-bottom: 2px solid #cfe9f7; padding: 8px 6px; font-weight: 700; }
+#results button:hover { background: #dff3ff; }
+#results small { font-weight: 500; font-size: 15px; margin-left: 8px; }

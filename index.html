@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sampay: can I hang my laundry today?</title>
+    <meta name="description" content="Pick your town in the Philippines and get one answer from the live forecast: hang the laundry, wait, or keep it inside.">
+    <link rel="canonical" href="https://ninoredoble.github.io/sampay/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sampay: can I hang my laundry today?">
+    <meta property="og:description" content="One answer from the live forecast, for any town in the Philippines.">
+    <meta property="og:url" content="https://ninoredoble.github.io/sampay/">
+    <meta property="og:image" content="https://ninoredoble.github.io/sampay/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#7fcdf3">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%237fcdf3'/><path d='M0 7h32' stroke='%2317255a' stroke-width='2'/><path d='M11 7L4 12l3 6 3-2v12h12V16l3 2 3-6-7-5q-5 5-10 0z' fill='%23e5412d'/></svg>">
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-hidden="true"></div>
+      <header>
+        <p class="logo">Sampay</p>
+        <button id="town" class="link" type="button" aria-haspopup="dialog"></button>
+        <div id="days" role="group" aria-label="Which day?"></div>
+      </header>
+      <section id="sheet" aria-live="polite" aria-busy="true">
+        <h1 id="question">Can I hang my laundry today?</h1>
+        <p id="big"></p>
+        <p id="lines"></p>
+        <div id="fabrics" role="group" aria-label="What are you drying?"></div>
+        <button id="retry" class="solid" type="button" hidden>Try again</button>
+      </section>
+      <div id="hours" role="group" aria-label="Forecast by the hour"></div>
+      <div id="label" role="status" hidden></div>
+      <p id="when"></p>
+      <footer>
+        <button id="how" class="link" type="button" aria-haspopup="dialog">How sure is this?</button>
+        <a class="link" href="https://open-meteo.com/">Weather by Open-Meteo</a>
+      </footer>
+    </main>
+    <dialog id="towns" aria-labelledby="towns-title">
+      <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+      <h2 id="towns-title">Where’s your clothesline?</h2>
+      <label for="search">City or town in the Philippines</label>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <p id="search-note" role="status"></p>
+      <ul id="results"></ul>
+      <button id="locate" class="solid" type="button">Use my location</button>
+    </dialog>
+    <dialog id="about" aria-labelledby="about-title">
+      <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+      <h2 id="about-title">How sure is this?</h2>
+      <p><strong>Good, not perfect.</strong> I checked the rain rule against a year of weather reports from the airports in Manila, Cebu, Davao and Clark. Each check was three hours on the line.</p>
+      <table>
+        <thead><tr><th scope="col">What the rule saw</th><th scope="col">Got rained on</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No rain expected</th><td>1 to 4 in 100</td></tr>
+          <tr><th scope="row">Some chance</th><td>9 to 19 in 100</td></tr>
+          <tr><th scope="row">Good chance</th><td>42 to 46 in 100</td></tr>
+          <tr><th scope="row">Hanging it any day, without checking</th><td>14 in 100</td></tr>
+        </tbody>
+      </table>
+      <p>The lower numbers are for same-day forecasts and the higher ones for forecasts a day old. An afternoon shower can soak one barangay and miss the next, so look up too.</p>
+      <p>Tap any hour to see its rain percentage. Those run high in the Philippines: when the forecast said 70 to 84%, it rained at these airports about 13 times in 100. That’s why the answer also counts how many models agree.</p>
+      <h3>Where the forecast comes from</h3>
+      <p>Five weather models, from Europe, the US, Germany, Japan and Canada, plus a combined chance of rain. All of them come live from <a href="https://open-meteo.com/">Open-Meteo</a> when you open the page. It checks again every 15 minutes while it’s open.</p>
+      <h3>How drying time is worked out</h3>
+      <p>It’s an estimate from each hour’s sun, heat, humidity and wind. It assumes clothes wrung by hand and hung outdoors in the sun, fairly close together. Machine-spun clothes dry sooner. A shady or closed-in spot takes longer. The estimate hasn’t been tested against real laundry yet.</p>
+      <h3>Your location</h3>
+      <p>Your town is saved only in this browser. If you use your location, it’s rounded to about 1 km before it goes to Open-Meteo.</p>
+      <p class="small">For storm warnings, go to <a href="https://www.pagasa.dost.gov.ph/">PAGASA</a>. Weather data by Open-Meteo.com, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Town names from GeoNames. Airport reports from the Iowa Environmental Mesonet.</p>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
